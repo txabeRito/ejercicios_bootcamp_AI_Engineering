@@ -1,0 +1,82 @@
+# Guardas del repo de alumnos de OCT26.
+# Se mantienen desde aie-online-tb/equipo-montes (spec 004). Solo comprueban; no cambian nada.
+name: Guardas
+
+on:
+  pull_request:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+
+jobs:
+  rama-origen:
+    name: PR a main solo desde develop
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar la rama de origen
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+        run: |
+          if [ "$BASE" = "main" ] && [ "$HEAD" != "develop" ]; then
+            echo "::error::Las PR a main solo pueden venir de develop. Esta viene de '$HEAD'."
+            exit 1
+          fi
+          echo "Rama de origen correcta: $HEAD -> $BASE"
+
+  contenido:
+    name: Contenido para alumnos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sin README_profes.md
+        run: |
+          f=$(git ls-files | grep -i 'README_profes\.md$' || true)
+          if [ -n "$f" ]; then
+            echo "::error::README_profes.md no puede estar en el repo de alumnos:"; echo "$f"; exit 1
+          fi
+
+      - name: Sin soluciones del sprint más alto
+        run: |
+          max=$(git ls-files | grep -oE '(^|/)Sprint_[0-9]+/' | grep -oE '[0-9]+' | sort -n | tail -1)
+          if [ -z "$max" ]; then echo "No hay sprints."; exit 0; fi
+          dir="Sprint_${max}/"
+          f=$(git ls-files | grep -F "$dir" | grep -i 'solution' || true)
+          if [ -n "$f" ]; then
+            echo "::error::Hay soluciones del Sprint_${max}, que es el último publicado. Sus soluciones entran cuando ya esté el siguiente sprint:"
+            echo "$f" | head -20
+            exit 1
+          fi
+          echo "Sprint más alto: Sprint_${max}, sin soluciones."
+
+      - name: Sin duplicados de Finder
+        run: |
+          f=$(git ls-files | grep -E ' 2(/|\.[^/]+$|$)' || true)
+          if [ -n "$f" ]; then
+            echo "::error::Hay duplicados de Finder (« 2»):"; echo "$f" | head -20; exit 1
+          fi
+
+  secretos:
+    name: Sin claves ni .env
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sin ficheros .env
+        run: |
+          f=$(git ls-files | grep -E '(^|/)\.env(\.[^/]*)?$' | grep -vE '\.env\.(example|ejemplo|sample|template)$' || true)
+          if [ -n "$f" ]; then
+            echo "::error::Hay ficheros .env en el repo:"; echo "$f"; exit 1
+          fi
+
+      - name: Sin claves en el contenido
+        run: |
+          # Con borde a los dos lados, para no confundir una clave con un trozo de imagen en base64.
+          pat='(^|[^A-Za-z0-9_+/-])(AIza[0-9A-Za-z_-]{35}|sk-ant-[A-Za-z0-9_-]{20,}|sk-[A-Za-z0-9]{32,}|ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,}|xox[abpr]-[A-Za-z0-9-]{10,})([^A-Za-z0-9_+/-]|$)'
+          # Solo se muestra fichero:línea, nunca la clave.
+          hits=$(git grep -nIE "$pat" -- . ':(exclude)*.pdf' ':(exclude)*.ttf' | cut -d: -f1,2 || true)
+          if [ -n "$hits" ]; then
+            echo "::error::Parece haber claves en estos ficheros (revisa y rota la clave si es real):"; echo "$hits"; exit 1
+          fi
