@@ -7,7 +7,7 @@ En esta demo hablaremos sobre:
 - Salidas estructuradas
 - Organización de código (`config`, `prompts`, `logic`, `main`).
 
-**Requisitos:** Python 3.10+.
+**Requisitos:** Python 3.10+ y `uv` instalado (ver el pre-work del taller de entornos virtuales).
 
 **API key:** créala en [Google AI Studio](https://aistudio.google.com/). No la pegues en el código ni la subas a Git.
 
@@ -18,8 +18,8 @@ En esta demo hablaremos sobre:
 Desde esta carpeta (donde está `main.py`):
 
 ```bash
-# 1) (Opcional) entorno virtual
-python -m venv .venv
+# 1) (Opcional) entorno virtual con uv
+uv venv --python 3.12
 
 # Windows (PowerShell)
 .venv\Scripts\Activate.ps1
@@ -28,7 +28,7 @@ python -m venv .venv
 source .venv/bin/activate
 
 # 2) Dependencias
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 # 3) API key — copia la plantilla y edita tu clave
 # Windows: copy .env.example .env

@@ -5,8 +5,8 @@
 ### Objetivos
 
 - Entender qué es un entorno virtual y por qué usarlo en cada proyecto.
-- Crear, activar y desactivar un `.venv` con el módulo `venv`.
-- Instalar dependencias con `pip` y documentarlas en `requirements.txt`.
+- Crear, activar y desactivar un `.venv` con `uv`.
+- Instalar dependencias con `uv pip` y documentarlas en `requirements.txt`.
 - Evitar subir el entorno virtual y los secretos a Git (`.gitignore`).
 - Guardar la API key en un fichero **`.env`** local y cargarlo con `python-dotenv`.
 - Reproducir el proyecto en [ejemplo_proyecto_entornos_virtuales/](./ejemplo_proyecto_entornos_virtuales/) (`gemini_hola_mundo.py` o `gemini_hola_mundo.ipynb`).
@@ -22,40 +22,31 @@ Un **entorno virtual** en Python es un entorno aislado que permite ejecutar proy
 
 Es especialmente útil cuando gestionas varios proyectos: puedes instalar **distintas versiones** de la misma librería en entornos distintos sin que se interfieran. Así el proyecto es más **reproducible** y reduces conflictos entre requisitos.
 
-En la práctica, el entorno suele ser una carpeta (por convención `.venv`) con su propio `python` y su propio `pip`.
+En la práctica, el entorno suele ser una carpeta (por convención `.venv`) con su propio `python` y sus propios paquetes.
 
 **En notebooks (Jupyter, VS Code, Cursor u otro IDE):** el código no usa “el Python del sistema” por arte de magia, sino el **kernel** que elijas. Si instalaste paquetes en `.venv`, el kernel debe apuntar a ese intérprete.
 
 ---
 
-## 2) `venv`: crear, activar y desactivar
+## 2) `uv`: crear, activar y desactivar
 
-`venv` viene en la biblioteca estándar desde **Python 3.3**. Es la opción recomendada en este bootcamp.
+[`uv`](https://docs.astral.sh/uv/) es la herramienta que usamos en el bootcamp (instálala con el pre-work del taller de entornos virtuales). Crea el entorno, instala paquetes y, si hace falta, **descarga la versión de Python que pidas**. Por dentro sigue creando un `.venv/` estándar (el mismo que crea el módulo `venv` de Python), así que todo lo que aprendas aquí sirve en cualquier proyecto.
+
+En este documento usamos el **modo compatible** de `uv` (`uv venv` + `uv pip`), porque nuestros proyectos de ejemplo traen un `requirements.txt`. El modo proyecto (`uv init`, `uv add`, `uv run`) se explica en el taller de entornos virtuales.
 
 ### Crear el entorno
 
 En la carpeta del proyecto:
 
 ```bash
-python -m venv .venv
+uv venv --python 3.12
 ```
 
-En macOS/Linux, si el comando es `python3`:
-
-```bash
-python3 -m venv .venv
-```
-
-En algunas distribuciones Linux puede hacer falta instalar antes el paquete del sistema:
-
-```bash
-sudo apt-get install python3-venv   # Debian/Ubuntu
-sudo dnf install python3-venv       # Fedora/RHEL
-```
+Si no tienes Python 3.12, `uv` lo descarga por ti. Funciona igual en Windows, macOS y Linux.
 
 ### Activar el entorno
 
-Tras activar, verás `(.venv)` al inicio del prompt. Lo que instales con `pip` quedará **solo** en ese entorno.
+Tras activar, verás `(.venv)` al inicio del prompt. Lo que instales con `uv pip` quedará **solo** en ese entorno.
 
 | Sistema | Comando |
 |---------|---------|
@@ -95,20 +86,21 @@ Si aparece un mensaje del tipo *“la ejecución de scripts está deshabilitada�
 
 ---
 
-## 3) Instalar paquetes con `pip`
+## 3) Instalar paquetes con `uv pip`
 
 Con el entorno **activado**:
 
 ```bash
-python -m pip install -U pip
-python -m pip install nombre_paquete
+uv pip install nombre_paquete
 ```
 
 Ejemplo genérico:
 
 ```bash
-pip install numpy pandas scikit-learn
+uv pip install numpy pandas scikit-learn
 ```
+
+Para ver qué tienes instalado: `uv pip list`.
 
 Los paquetes se instalan **solo** en el entorno virtual activo, no en el Python global.
 
@@ -192,7 +184,7 @@ Reglas útiles:
 Instálalo en el `.venv` (ya está en `requirements.txt` del proyecto):
 
 ```bash
-pip install python-dotenv
+uv pip install python-dotenv
 ```
 
 En el script o en la celda de configuración:
@@ -241,13 +233,13 @@ Documenta las dependencias del proyecto para que otra persona (u otro equipo) pu
 **Generar** (con `.venv` activo y paquetes ya instalados):
 
 ```bash
-pip freeze > requirements.txt
+uv pip freeze > requirements.txt
 ```
 
 **Instalar** en un entorno nuevo:
 
 ```bash
-pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 **Fijar versiones** (recomendable cuando el proyecto crece):
@@ -280,17 +272,13 @@ python-dotenv>=1.0.0
 
 ### Varias versiones de Python
 
-Si tienes varias versiones instaladas:
+Con `uv` eliges la versión al crear el entorno; no hace falta instalar nada más:
 
 ```bash
-# Windows
-py -3.10 -m venv .venv
-
-# macOS / Linux
-python3.10 -m venv .venv
+uv venv --python 3.13
 ```
 
-Con **pyenv** (macOS/Linux): `pyenv install 3.10.x`, `pyenv local 3.10.x`, luego `python -m venv .venv`.
+Para instalar una versión de Python sin crear un entorno: `uv python install 3.13`.
 
 Comprueba dentro del entorno activo:
 
@@ -298,15 +286,16 @@ Comprueba dentro del entorno activo:
 python --version
 ```
 
-### Alternativas a `venv` (panorama)
+### Alternativas a `uv` (panorama)
 
 | Herramienta | Cuándo tiene sentido |
 |-------------|----------------------|
-| **`venv`** | Proyectos Python estándar; incluido en Python 3.3+ (recomendado aquí). |
+| **`uv`** | Lo que usamos aquí: entorno, paquetes y versión de Python con una sola herramienta. |
+| **`venv` + `pip`** | Lo que trae Python de serie; `uv` crea el mismo `.venv` por dentro. |
 | **Conda** | Ciencia de datos, stacks con dependencias no-Python; Anaconda/Miniconda. |
 | **virtualenv** | Proyectos legacy; la mayoría de ventajas ya están en `venv`. |
 
-En este bloque usamos **`venv` + `pip` + `requirements.txt`**.
+En este bloque usamos **`uv` + `requirements.txt`**.
 
 ---
 
@@ -319,7 +308,7 @@ Todo lo reproducible está en **`ejemplo_proyecto_entornos_virtuales/`** (abre s
 ├── 01_Entornos_virtuales_y_dependencias.md   ← este documento
 ├── 04_Ejemplos_Gemini_API_con_Python.ipynb   ← ejemplos ampliados (JSON, streaming, chat; opcional)
 └── ejemplo_proyecto_entornos_virtuales/     ← proyecto de la sesión
-    ├── .venv/                  ← python -m venv .venv (lo creas tú)
+    ├── .venv/                  ← uv venv --python 3.12 (lo creas tú)
     ├── requirements.txt
     ├── .gitignore
     ├── .env.example            ← plantilla (sin clave real)
@@ -413,10 +402,8 @@ print(response.text)
 Desde **`ejemplo_proyecto_entornos_virtuales/`**:
 
 ```bash
-python -m venv .venv
+uv venv --python 3.12
 ```
-
-(o `python3 -m venv .venv`)
 
 ---
 
@@ -431,8 +418,7 @@ Usa la tabla del apartado **2)**. Comprueba que la ruta de `sys.executable` cont
 Con `(.venv)` activo:
 
 ```bash
-python -m pip install -U pip
-python -m pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 En el notebook (kernel del `.venv`), la celda de instalación puede ser:
@@ -493,7 +479,7 @@ print(sys.executable)
 **Jupyter clásico** (opcional), con `.venv` activo en `ejemplo_proyecto_entornos_virtuales/`:
 
 ```bash
-python -m pip install ipykernel
+uv pip install ipykernel
 python -m ipykernel install --user --name=entornos-gemini --display-name="Python (entornos gemini)"
 ```
 
@@ -504,11 +490,10 @@ python -m ipykernel install --user --name=entornos-gemini --display-name="Python
 ```bash
 cd 01_Teoria/ejemplo_proyecto_entornos_virtuales
 
-python -m venv .venv
+uv venv --python 3.12
 # Activar .venv (según tu SO)
 
-python -m pip install -U pip
-python -m pip install -r requirements.txt
+uv pip install -r requirements.txt
 
 cp .env.example .env
 # editar .env con tu GEMINI_API_KEY
@@ -524,6 +509,6 @@ python gemini_hola_mundo.py
 - [ ] Ficheros del proyecto en `ejemplo_proyecto_entornos_virtuales/` (incl. `.env.example`, script y notebook).
 - [ ] `.env` creado desde `.env.example` con tu clave (y `.env` en `.gitignore`).
 - [ ] `.venv` creado y activado (o kernel del notebook = ese `.venv`).
-- [ ] `pip install -r requirements.txt` sin errores (`google-genai`, `python-dotenv`).
+- [ ] `uv pip install -r requirements.txt` sin errores (`google-genai`, `python-dotenv`).
 - [ ] `load_dotenv()` carga `GEMINI_API_KEY` (o respaldo con `getpass`).
 - [ ] `gemini_hola_mundo.ipynb` (celdas 0–2) o `python gemini_hola_mundo.py` muestra texto del modelo.

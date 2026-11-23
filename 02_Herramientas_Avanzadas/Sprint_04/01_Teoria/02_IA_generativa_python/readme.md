@@ -40,7 +40,7 @@ Leyenda:
 ```text
 ejemplo_proyecto_entornos_virtuales/
 ├── README.md
-├── .venv/                      ← python -m venv .venv
+├── .venv/                      ← uv venv --python 3.12
 ├── requirements.txt            ← google-genai, python-dotenv
 ├── .gitignore                  ← incluye .env
 ├── .env.example                ← plantilla (subir a git)
@@ -56,9 +56,9 @@ ejemplo_proyecto_entornos_virtuales/
 ```bash
 cd ejemplo_proyecto_entornos_virtuales
 cp .env.example .env   # editar .env con tu GEMINI_API_KEY
-python -m venv .venv
+uv venv --python 3.12
 # activar .venv (ver 01_Entornos_virtuales_y_dependencias.md)
-python -m pip install -r requirements.txt
+uv pip install -r requirements.txt
 python gemini_hola_mundo.py
 # o abrir gemini_hola_mundo.ipynb (kernel = .venv de esta carpeta)
 ```
