@@ -17,9 +17,9 @@ Catálogo de películas enriquecido a partir del dataset MovieLens: análisis co
 ```bash
 git clone <URL del repo>
 cd <carpeta>
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-pip install -r requirements.txt
+uv venv --python 3.12
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+uv pip install -r requirements.txt
 cp .env.example .env            # y rellenad las claves
 ```
 

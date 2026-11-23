@@ -57,7 +57,7 @@ El foco no es "aprender Python desde cero", sino **programar como alguien que co
 | 5 | [Inyección de datos externos](./01_Teoria/02_Prompt_Engineering/05_inyeccion_datos_externos.md) | Dict, JSON, CSV en el prompt, límites de tamaño, puente hacia Context Engineering. |
 | 6 | [Salidas estructuradas](./01_Teoria/02_Prompt_Engineering/06_salidas_estructuradas.md) | Texto libre vs JSON, `response_mime_type` en Gemini, `json.loads`, clasificador de incidencias. |
 
-📁 Proyecto ejecutable: [`06_proyecto_prompt_engineering_ejemplo/`](./01_Teoria/02_Prompt_Engineering/06_proyecto_prompt_engineering_ejemplo/) — `pip install google-genai python-dotenv` y `python main.py`.
+📁 Proyecto ejecutable: [`06_proyecto_prompt_engineering_ejemplo/`](./01_Teoria/02_Prompt_Engineering/06_proyecto_prompt_engineering_ejemplo/) — `uv pip install google-genai python-dotenv` y `python main.py`.
 
 ### 🤖 Qué modelo de Gemini usar
 
@@ -120,7 +120,7 @@ Un LLM no "recuerda" nada entre llamadas. La calidad depende de **qué contexto 
 | 3 | [Coste y presupuesto de contexto](./01_Teoria/03_Context_Engineering/03_Coste_y_presupuesto_de_contexto.md) | Tokens como recurso, `count_tokens`, `usage_metadata`, estrategias de recorte. |
 | 4 | [Resumen y compresión de contexto](./01_Teoria/03_Context_Engineering/04_Resumen_y_compresion_de_contexto.md) | Por qué el historial se degrada, resumen como memoria comprimida, implementación en Python. |
 
-📁 Proyecto ejecutable: [`04_proyecto_context_engineering_ejemplo/`](./01_Teoria/03_Context_Engineering/04_proyecto_context_engineering_ejemplo/) — crea `.venv`, `pip install -r requirements.txt` y `python main.py`.
+📁 Proyecto ejecutable: [`04_proyecto_context_engineering_ejemplo/`](./01_Teoria/03_Context_Engineering/04_proyecto_context_engineering_ejemplo/) — crea `.venv`, `uv pip install -r requirements.txt` y `python main.py`.
 
 ### Workout
 

@@ -160,7 +160,7 @@ Toda decisión de negocio devuelve un dict homogéneo:
 
 - **Python 3.10+** (se usan anotaciones como `dict | None`).
 - Terminal (PowerShell, cmd, Git Bash, macOS Terminal, etc.).
-- **No** hace falta instalar paquetes externos (`pip install` no necesario para esta demo).
+- **No** hace falta instalar paquetes externos (`uv pip install` no necesario para esta demo).
 
 Comprueba la versión:
 

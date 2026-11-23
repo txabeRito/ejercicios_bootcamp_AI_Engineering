@@ -456,7 +456,7 @@ print(sys.executable)
 2. Crea `prueba.ipynb`, elige el kernel de `.venv` y ejecuta `import sys; print(sys.executable)`.
 3. En otra celda, ejecuta `import requests; print(requests.__version__)`. Debe funcionar.
 4. **Provoca el error:** cambia el kernel al Python global y vuelve a ejecutar la celda de `requests`. ¿Qué error sale? Vuelve a poner el kernel de `.venv`.
-5. *(Opcional)* Revisa tu proyecto con el script del taller: copia `check_entorrk.py` (está en la carpeta del taller) a tu carpeta de trabajo y, desde `proyecto-uv`, ejecuta `uv run python ../check_entorrk.py`.
+5. *(Opcional)* Revisa tu proyecto con el script del taller: copia `check_entorno.py` (está en la carpeta del taller) a tu carpeta de trabajo y, desde `proyecto-uv`, ejecuta `uv run python ../check_entorno.py`.
 
 ---
 ## 8. Chuleta
