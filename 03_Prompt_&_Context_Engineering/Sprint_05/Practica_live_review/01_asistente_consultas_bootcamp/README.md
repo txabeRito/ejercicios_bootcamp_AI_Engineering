@@ -652,7 +652,7 @@ En el **tercer turno**, la respuesta debe mencionar **Ana** y **Sprint 5** graci
 
 | Lo que ves | Qué significa | Qué hacer |
 |------------|---------------|-----------|
-| `[PENDIENTE — clasificación]` | Falta implementar algún TODO de fase 1 | Revisa el checklist «Empieza aquí» y el mensaje del error |
+| `[PENDIENTE — clasificación]` | Falta implementar algún TODO de fase 1 | Revisa el checklist «Orden recomendado» y el mensaje del error |
 | `NotImplementedError: Implementa ...` | La función sigue con `raise` | Implementa esa función concreta |
 | `ModuleNotFoundError: google...` | Dependencias no instaladas | Activa el venv y `pip install -r requirements.txt` |
 | Error de API / 401 / clave inválida | `GEMINI_API_KEY` mal o vacía | Revisa `.env` o pega la clave cuando `getpass` la pida |
