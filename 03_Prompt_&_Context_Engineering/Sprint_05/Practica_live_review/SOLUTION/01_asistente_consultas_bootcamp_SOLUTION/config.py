@@ -15,7 +15,7 @@ Qué NO debes hacer aquí:
 
 import re
 
-MODEL = "gemini-3-flash-preview"
+MODEL = "gemini-3.6-flash"
 TEMPERATURE_TEXTO = 0.3
 TEMPERATURE_JSON = 0
 
