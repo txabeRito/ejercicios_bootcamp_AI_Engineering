@@ -76,17 +76,17 @@ return respuesta_ok("Clasificación completada", obj)     # cuando todo vaya bie
 
 ## Requisitos
 
-- Python 3.10+ y `uv` instalado (ver el pre-work del taller de entornos virtuales)
+- Python 3.10+
 - Cuenta en [Google AI Studio](https://aistudio.google.com/) (`GEMINI_API_KEY`)
 
-## Entorno virtual (con `uv`)
+## Entorno virtual
 
 **Linux / macOS (bash):**
 
 ```bash
-uv venv --python 3.12
+python -m venv .venv
 source .venv/bin/activate
-uv pip install -r requirements.txt
+pip install -r requirements.txt
 cp .env.example .env               # edita tu clave dentro de .env
 python main.py
 ```
@@ -94,12 +94,14 @@ python main.py
 **Windows (PowerShell):**
 
 ```powershell
-uv venv --python 3.12
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-uv pip install -r requirements.txt
+pip install -r requirements.txt
 copy .env.example .env             # edita tu clave dentro de .env
 python main.py
 ```
+
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
 
 Si PowerShell bloquea la activación del venv, ejecuta una vez (como administrador o en tu usuario):
 
@@ -116,7 +118,7 @@ Sin `.env`, `gemini_auth.py` pedirá la clave con `getpass` al usar la API.
 ```text
 .
 ├── README.md              ← este enunciado
-├── requirements.txt       ← dependencias (uv pip install -r)
+├── requirements.txt       ← dependencias (pip install -r)
 ├── .gitignore             ← excluye .env, .venv, etc.
 ├── .env.example           ← plantilla de API key (sí va al repo)
 ├── .env                   ← tu clave real (lo creas tú; no en Git)
@@ -654,7 +656,7 @@ En el **tercer turno**, la respuesta debe mencionar **Ana** y **Sprint 5** graci
 |------------|---------------|-----------|
 | `[PENDIENTE — clasificación]` | Falta implementar algún TODO de fase 1 | Revisa el checklist «Orden recomendado» y el mensaje del error |
 | `NotImplementedError: Implementa ...` | La función sigue con `raise` | Implementa esa función concreta |
-| `ModuleNotFoundError: google...` | Dependencias no instaladas | Activa el venv y `uv pip install -r requirements.txt` |
+| `ModuleNotFoundError: google...` | Dependencias no instaladas | Activa el venv y `pip install -r requirements.txt` |
 | Error de API / 401 / clave inválida | `GEMINI_API_KEY` mal o vacía | Revisa `.env` o pega la clave cuando `getpass` la pida |
 | `[ERROR] Consulta inválida` con lista de errores | **Es correcto** para la consulta mala del JSON | No es un bug: la validación funciona |
 | Demo 1 OK pero demo 2 `[PENDIENTE]` | Fase 1 lista, fase 2 no | Sigue con el checklist desde el punto 6 |

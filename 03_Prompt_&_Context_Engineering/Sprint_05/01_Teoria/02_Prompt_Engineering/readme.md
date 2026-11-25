@@ -110,4 +110,4 @@ Prerrequisitos: bloque de Lógica y modularización y Sprint 4 (Gemini API, `.en
 |------|------|----------------|
 | [06_proyecto_prompt_engineering_ejemplo/](./06_proyecto_prompt_engineering_ejemplo/) | Proyecto `.py` | 05 + 06 |
 
-**Proyecto:** desde `06_proyecto_prompt_engineering_ejemplo/`, `uv pip install google-genai python-dotenv` y `python main.py` (`.env` o `getpass`, como Sprint 4).
+**Proyecto:** desde `06_proyecto_prompt_engineering_ejemplo/`, `pip install google-genai python-dotenv` y `python main.py` (`.env` o `getpass`, como Sprint 4).

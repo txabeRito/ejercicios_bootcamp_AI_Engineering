@@ -8,7 +8,7 @@ Proyecto para practicar los conceptos de **entorno virtual**, **`requirements.tx
 
 ## Qué vas a aprender
 
-- Crear y activar un entorno virtual (`.venv`) con `uv`.
+- Crear y activar un entorno virtual (`.venv`) con el módulo `venv`.
 - Documentar e instalar dependencias con `requirements.txt`.
 - Guardar secretos en `.env` (sin subirlos a Git) y cargarlos con `python-dotenv`.
 - Ejecutar un script o notebook que llama a Gemini.
@@ -20,7 +20,8 @@ Proyecto para practicar los conceptos de **entorno virtual**, **`requirements.tx
 | Tecnología | Uso en este proyecto |
 |------------|----------------------|
 | **Python 3.10+** | Lenguaje del proyecto |
-| **`uv`** | Crear el entorno virtual aislado (carpeta `.venv`) e instalar paquetes dentro de él (`uv venv`, `uv pip`) |
+| **`venv`** | Entorno virtual aislado (carpeta `.venv`) |
+| **`pip`** | Instalar paquetes dentro del `.venv` |
 | **`requirements.txt`** | Lista de dependencias reproducibles |
 | **`python-dotenv`** | Leer variables desde el fichero `.env` |
 | **`google-genai`** | SDK oficial de la [Gemini API](https://ai.google.dev/gemini-api/docs?hl=es-419) |
@@ -50,7 +51,7 @@ El script y el notebook hacen lo mismo: cargar la API key, crear el cliente y pe
 
 ## Requisitos previos
 
-- `uv` instalado (`uv --version`; se instala en el pre-work del taller de entornos virtuales). Si no tienes Python 3.12, `uv` lo descarga al crear el entorno.
+- Python 3.10 o superior instalado (`python --version` o `python3 --version`).
 - Terminal (PowerShell, cmd, Git Bash, macOS Terminal, etc.).
 - Editor opcional: VS Code, Cursor o Jupyter para el `.ipynb`.
 - Clave `GEMINI_API_KEY` de Google AI Studio.
@@ -84,8 +85,16 @@ GEMINI_API_KEY=AIza...tu_clave_real...
 ### Paso 2 — Crear el entorno virtual
 
 ```bash
-uv venv --python 3.12
+python -m venv .venv
 ```
+
+En macOS/Linux, si el comando es `python3`:
+
+```bash
+python3 -m venv .venv
+```
+
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
 
 ### Paso 3 — Activar el entorno virtual
 
@@ -125,7 +134,8 @@ Si aparece *“la ejecución de scripts está deshabilitada”*:
 Con `(.venv)` activo:
 
 ```bash
-uv pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -r requirements.txt
 ```
 
 Contenido de `requirements.txt`:
@@ -175,7 +185,7 @@ print(sys.executable)
 **Kernel en Jupyter clásico** (opcional), con `.venv` activo:
 
 ```bash
-uv pip install ipykernel
+python -m pip install ipykernel
 python -m ipykernel install --user --name=entornos-gemini --display-name="Python (entornos gemini)"
 ```
 
@@ -196,9 +206,9 @@ No pegues la API key en el código ni en celdas que vayas a subir a Git.
 
 | Acción | Comando |
 |--------|---------|
-| Instalar todo lo del proyecto | `uv pip install -r requirements.txt` |
-| Añadir un paquete nuevo | `uv pip install nombre_paquete` |
-| Actualizar el fichero (con `.venv` activo) | `uv pip freeze > requirements.txt` |
+| Instalar todo lo del proyecto | `pip install -r requirements.txt` |
+| Añadir un paquete nuevo | `pip install nombre_paquete` |
+| Actualizar el fichero (con `.venv` activo) | `pip freeze > requirements.txt` |
 
 En proyectos reales conviene fijar versiones cuando el equipo crece (`paquete==1.2.3` o `paquete>=1.0.0` como aquí).
 
@@ -234,13 +244,16 @@ cd ruta/a/ejemplo_proyecto_entornos_virtuales
 cp .env.example .env
 # editar .env con tu GEMINI_API_KEY
 
-uv venv --python 3.12
+python -m venv .venv
 # activar .venv (según tu sistema)
 
-uv pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -r requirements.txt
 
 python gemini_hola_mundo.py
 ```
+
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
 
 ---
 
@@ -249,5 +262,5 @@ python gemini_hola_mundo.py
 - [ ] Estoy en la carpeta `ejemplo_proyecto_entornos_virtuales`.
 - [ ] Existe `.env` con mi `GEMINI_API_KEY` (creado desde `.env.example`).
 - [ ] Existe `.venv` y está **activado** (o el kernel del notebook apunta a ese `.venv`).
-- [ ] `uv pip install -r requirements.txt` terminó sin errores.
+- [ ] `pip install -r requirements.txt` terminó sin errores.
 - [ ] `python gemini_hola_mundo.py` o el notebook muestra texto del modelo.

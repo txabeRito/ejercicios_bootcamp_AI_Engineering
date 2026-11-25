@@ -518,7 +518,7 @@
             <div class="day-head"><span class="day-num">Día 1</span><span class="day-title">Arranque y bases</span></div>
             <ul>
                 <li><strong>Todo el equipo (primera hora):</strong> crear el repo, la rama <code>develop</code>, subir la <code>plantilla_repo/</code> (<code>requirements.txt</code>, <code>.env.example</code>, <code>.gitignore</code>, README) y acordar el reparto de funciones.</li>
-                <li><strong>Cada persona:</strong> clonar, crear su entorno con <code>uv venv</code>, instalar dependencias y su <code>.env</code>.</li>
+                <li><strong>Cada persona:</strong> clonar, crear su <code>venv</code>, instalar dependencias y su <code>.env</code>.</li>
                 <li><strong>Pedir las claves hoy</strong> de TMDB y Gemini (todos, aunque solo las use una persona) y probar el endpoint de TMDB en Postman.</li>
                 <li>Cada persona crea su rama <code>feature/...</code> desde <code>develop</code> y empieza su notebook.</li>
             </ul>
@@ -745,10 +745,10 @@ git push -u origin feature/repo-setup
 cd tc-catalogo-peliculas
 git config --global pull.rebase false   # una sola vez por ordenador (ver nota)
 git switch develop
-uv venv --python 3.12
-source .venv/bin/activate       # Mac/Linux
-.venv\Scripts\activate          # Windows
-uv pip install -r requirements.txt
+python -m venv venv
+source venv/bin/activate       # Mac/Linux
+venv\Scripts\activate          # Windows
+pip install -r requirements.txt
 cp .env.example .env           # y editad .env con vuestras claves</code></pre>
                     <p>Es la misma configuración del pre-work del taller de Git. La línea <code>git config --global pull.rebase false</code> evita el error <em>"fatal: Need to specify how to reconcile divergent branches"</em> que dan las versiones recientes de Git al hacer <code>git pull</code> cuando hay cambios en los dos lados.</p>
                 </div>
@@ -970,7 +970,7 @@ resp = requests.get(url, params=params, timeout=15)</code></pre>
             </div>
         </div>
 
-        <div class="info">Mientras <code>movies10.csv</code> no esté en <code>develop</code>, la celda de carga os da <strong>datos de prueba</strong>. Requiere <code>uv pip install google-genai python-dotenv</code>.</div>
+        <div class="info">Mientras <code>movies10.csv</code> no esté en <code>develop</code>, la celda de carga os da <strong>datos de prueba</strong>. Requiere <code>pip install google-genai python-dotenv</code>.</div>
 
         <h3>Tareas</h3>
         <ul class="task-list">
@@ -1058,9 +1058,9 @@ def summarize_overview_es(overview, title: str = "") -> str:
 cd repo
 git config --global pull.rebase false
 git switch develop
-uv venv --python 3.12
-source .venv/bin/activate
-uv pip install -r requirements.txt
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
 cp .env.example .env</code></pre>
             </div>
             <div class="card">

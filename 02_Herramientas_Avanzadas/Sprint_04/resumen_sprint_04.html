@@ -219,7 +219,7 @@ S05  prompt + context engineering</pre>
     <h3>Los dos bloques del sprint</h3>
     <div class="grid g2">
       <div class="card"><div class="ico">🌐</div><h4>1 · HTTP y APIs REST</h4><p class="mini">Protocolo HTTP, métodos <code class="inl">GET</code>/<code class="inl">POST</code>/<code class="inl">PUT</code>/<code class="inl">DELETE</code>, JSON, <code class="inl">requests</code>, timeouts y manejo de errores.</p></div>
-      <div class="card"><div class="ico">🤖</div><h4>2 · IA Generativa con Gemini ★</h4><p class="mini">Entornos virtuales (<code class="inl">uv</code>), <code class="inl">.env</code>, Gemini API, prompts, salida de texto y JSON, streaming.</p></div>
+      <div class="card"><div class="ico">🤖</div><h4>2 · IA Generativa con Gemini ★</h4><p class="mini">Entornos virtuales (<code class="inl">venv</code>), <code class="inl">.env</code>, Gemini API, prompts, salida de texto y JSON, streaming.</p></div>
     </div>
 
     <div class="callout key">
@@ -235,7 +235,7 @@ S05  prompt + context engineering</pre>
       <div class="sep">→</div>
       <div class="stage"><div class="st-ic">🛡️</div><div class="st-nm">Errores y timeouts</div><div class="st-ds">robustez</div></div>
       <div class="sep">→</div>
-      <div class="stage"><div class="st-ic">🔐</div><div class="st-nm">.env + uv</div><div class="st-ds">secretos y aislamiento</div></div>
+      <div class="stage"><div class="st-ic">🔐</div><div class="st-nm">.env + venv</div><div class="st-ds">secretos y aislamiento</div></div>
       <div class="sep">→</div>
       <div class="stage"><div class="st-ic">🏁</div><div class="st-nm">Gemini ★</div><div class="st-ds">primera IA en código</div></div>
     </div>
@@ -336,8 +336,8 @@ r = requests.<span class="f">delete</span>(<span class="s">f"{url}/5"</span>)</p
     <p class="lead">Primera integración con un <b>Large Language Model</b>. Pasas de "jugar en el chat" a <b>invocar el modelo desde código</b>: con una clave API, un entorno virtual aislado y una llamada que recibe texto (y a veces imágenes) y devuelve texto.</p>
 
     <h3>Setup profesional del proyecto</h3>
-    <div class="step"><div class="num">1</div><div class="body"><b>Entorno virtual</b> por proyecto: <code class="inl">uv venv --python 3.12</code> → activarlo (<code class="inl">.venv\Scripts\activate</code> o <code class="inl">source .venv/bin/activate</code>). Aísla las dependencias de este proyecto de las de otros.</div></div>
-    <div class="step"><div class="num">2</div><div class="body"><b><code class="inl">requirements.txt</code></b>: lista de paquetes del proyecto. Se instala con <code class="inl">uv pip install -r requirements.txt</code>.</div></div>
+    <div class="step"><div class="num">1</div><div class="body"><b>Entorno virtual</b> por proyecto: <code class="inl">python -m venv .venv</code> → activarlo (<code class="inl">.venv\Scripts\activate</code> o <code class="inl">source .venv/bin/activate</code>). Aísla las dependencias de este proyecto de las de otros.</div></div>
+    <div class="step"><div class="num">2</div><div class="body"><b><code class="inl">requirements.txt</code></b>: lista de paquetes del proyecto. Se instala con <code class="inl">pip install -r requirements.txt</code>.</div></div>
     <div class="step"><div class="num">3</div><div class="body"><b>Fichero <code class="inl">.env</code></b> con secretos (<code class="inl">GEMINI_API_KEY=...</code>). <b>NUNCA</b> se sube a Git: añádelo al <code class="inl">.gitignore</code>.</div></div>
     <div class="step"><div class="num">4</div><div class="body"><b>Cargar <code class="inl">.env</code></b> en el código con <code class="inl">python-dotenv</code> o con <code class="inl">os.environ</code>.</div></div>
 
@@ -394,7 +394,7 @@ datos = json.<span class="f">loads</span>(respuesta.text)</pre>
     <ul class="clean">
       <li>Subir el <code class="inl">.env</code> a Git: tu API key queda pública. Añádelo al <code class="inl">.gitignore</code> antes del primer commit.</li>
       <li>Hardcodear la clave en el código "solo mientras pruebo": siempre se cuela a Git.</li>
-      <li>No activar el <code class="inl">.venv</code> y acabar instalando todo en el Python global.</li>
+      <li>No activar el <code class="inl">venv</code> y acabar instalando todo en el Python global.</li>
       <li>Asumir que la respuesta siempre vendrá en el formato pedido: parsea con <code class="inl">try/except</code>.</li>
       <li>Olvidar comprobar el uso de tokens: una llamada mal construida puede costar más de lo esperado.</li>
     </ul>
@@ -430,7 +430,7 @@ datos = json.<span class="f">loads</span>(respuesta.text)</pre>
     </div>
 
     <h3>Cómo trabajar las prácticas</h3>
-    <div class="step"><div class="num">1</div><div class="body">Crea un <code class="inl">.venv</code> con <code class="inl">uv venv</code> para el sprint e instala <code class="inl">requests</code> y <code class="inl">google-genai</code>.</div></div>
+    <div class="step"><div class="num">1</div><div class="body">Crea un <code class="inl">.venv</code> para el sprint e instala <code class="inl">requests</code> y <code class="inl">google-genai</code>.</div></div>
     <div class="step"><div class="num">2</div><div class="body">Crea tu <code class="inl">.env</code> con <code class="inl">GEMINI_API_KEY=...</code> y añádelo al <code class="inl">.gitignore</code> <b>antes</b> del primer commit.</div></div>
     <div class="step"><div class="num">3</div><div class="body">Prueba cada endpoint primero en <b>Postman</b> o con <code class="inl">curl</code>, luego llévalo a Python.</div></div>
     <div class="step"><div class="num">4</div><div class="body">Fuerza fallos: timeout bajo, URL inválida, 404, token malo. Mira qué excepción salta.</div></div>
@@ -455,7 +455,7 @@ datos = json.<span class="f">loads</span>(respuesta.text)</pre>
           <li>Query params, headers y auth con token</li>
           <li><code class="inl">requests.get/post/put/delete</code> y <code class="inl">r.json()</code></li>
           <li><code class="inl">timeout</code>, <code class="inl">raise_for_status()</code>, excepciones (<code class="inl">Timeout</code>, <code class="inl">HTTPError</code>, <code class="inl">RequestException</code>)</li>
-          <li>Entornos virtuales (<code class="inl">uv</code>) y <code class="inl">requirements.txt</code></li>
+          <li>Entornos virtuales (<code class="inl">venv</code>) y <code class="inl">requirements.txt</code></li>
           <li><code class="inl">.env</code> con <code class="inl">python-dotenv</code> y <code class="inl">.gitignore</code></li>
           <li>Gemini API: <code class="inl">Client</code>, <code class="inl">models.generate_content</code>, <code class="inl">response.text</code></li>
           <li>Partes de un prompt: rol, tarea, contexto</li>
