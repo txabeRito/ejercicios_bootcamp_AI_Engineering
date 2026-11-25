@@ -303,7 +303,7 @@ Usaremos el SDK recomendado actualmente:
 Instalar dependencias:
 
 ```bash
-uv pip install -U google-genai
+pip install -U google-genai
 ```
 
 Definir la variable de entorno `GEMINI_API_KEY` en el sistema (se recomienda no pegarla en el código).
@@ -418,7 +418,7 @@ Documentación:
 Instalar dependencias:
 
 ```bash
-uv pip install -U openai
+pip install -U openai
 ```
 
 Definir la variable de entorno `OPENAI_API_KEY` en el sistema (se recomienda no pegarla en el código).
@@ -500,7 +500,7 @@ Documentación:
 Instala dependencias:
 
 ```bash
-uv pip install -U anthropic
+pip install -U anthropic
 ```
 
 Definir la variable de entorno `ANTHROPIC_API_KEY` en el sistema (se recomienda no pegarla en el código).

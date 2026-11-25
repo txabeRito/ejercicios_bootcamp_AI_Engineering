@@ -425,15 +425,15 @@ None</pre></div></div></div>
 <section class="slide " data-section="02 · IA generativa" data-title="Entornos virtuales y secretos"><div class="inner"><div class="eyebrow">02 · Preparar el proyecto</div><h2>Entornos virtuales y secretos: cada proyecto, su caja</h2>
 <div class="cols">
  <div class="stack">
-  <div class="concept"><h3>Entorno virtual (<code>.venv</code> con <code>uv</code>)</h3><dl><dt>Qué es</dt><dd>Una carpeta (por convención <code>.venv</code>) con su propio <code>python</code> y su propio <code>pip</code>.</dd><dt>Para qué</dt><dd>Que cada proyecto tenga sus librerías y versiones sin chocar con otros.</dd><dt>Claves</dt><dd>Crear: <code>uv venv --python 3.12</code> · activar (verás <code>(.venv)</code>) · <code>deactivate</code> · en un cuaderno, elige el <strong>kernel</strong> del <code>.venv</code></dd></dl></div>
-  <div class="concept"><h3><code>requirements.txt</code></h3><dl><dt>Qué es</dt><dd>La lista de dependencias del proyecto.</dd><dt>Para qué</dt><dd>Que otra persona reproduzca tu entorno con <code>uv pip install -r requirements.txt</code>.</dd><dt>Claves</dt><dd>Se genera con <code>uv pip freeze</code> · trae también las dependencias de tus dependencias · fija versiones cuando el proyecto crece</dd></dl></div>
+  <div class="concept"><h3>Entorno virtual (<code>venv</code>)</h3><dl><dt>Qué es</dt><dd>Una carpeta (por convención <code>.venv</code>) con su propio <code>python</code> y su propio <code>pip</code>.</dd><dt>Para qué</dt><dd>Que cada proyecto tenga sus librerías y versiones sin chocar con otros.</dd><dt>Claves</dt><dd>Crear: <code>python -m venv .venv</code> · activar (verás <code>(.venv)</code>) · <code>deactivate</code> · en un cuaderno, elige el <strong>kernel</strong> del <code>.venv</code></dd></dl></div>
+  <div class="concept"><h3><code>requirements.txt</code></h3><dl><dt>Qué es</dt><dd>La lista de dependencias del proyecto.</dd><dt>Para qué</dt><dd>Que otra persona reproduzca tu entorno con <code>pip install -r requirements.txt</code>.</dd><dt>Claves</dt><dd>Se genera con <code>pip freeze</code> · trae también las dependencias de tus dependencias · fija versiones cuando el proyecto crece</dd></dl></div>
   <div class="concept"><h3><code>.env</code> y <code>.gitignore</code></h3><dl><dt>Qué es</dt><dd><code>.env</code>: fichero local con <code>NOMBRE=valor</code>. <code>.gitignore</code>: lo que Git no sube.</dd><dt>Para qué</dt><dd>Guardar claves fuera del código y fuera del repositorio.</dd><dt>Claves</dt><dd>Al repo: código, <code>requirements.txt</code>, <code>.env.example</code> · nunca: <code>.venv/</code> ni <code>.env</code> · <code>load_dotenv()</code> no pisa variables que ya existen</dd></dl></div>
  </div>
  <div class="stack">
-  <div class="codebox"><pre class="sh">uv venv --python 3.12
+  <div class="codebox"><pre class="sh">python -m venv .venv
 source .venv/bin/activate       # Windows: .venv\Scripts\activate
-uv pip install -q requests python-dotenv
-uv pip freeze &gt; requirements.txt
+python -m pip install -q requests python-dotenv
+python -m pip freeze &gt; requirements.txt
 cat requirements.txt</pre><div class="salida"><span class="lbl">Salida (última línea):</span><pre>certifi==2026.10.23
 charset-normalizer==3.5.2
 idna==3.20
@@ -474,7 +474,7 @@ True 9</pre></div></div>
 <div class="cols">
  <div class="stack">
   <div class="concept"><h3>El patrón común</h3><dl><dt>Qué es</dt><dd>Llamar a un LLM es una petición HTTP (normalmente <code>POST</code>) con una <strong>API key</strong> y un JSON de ida y vuelta.</dd><dt>Para qué</dt><dd>Cambiar de proveedor (Gemini, OpenAI, Anthropic…) sin cambiar la idea.</dd><dt>Claves</dt><dd>Cambia: la URL, el nombre del modelo y la forma del JSON · el <strong>SDK</strong> (cliente) monta la petición por ti</dd></dl></div>
-  <div class="concept"><h3>SDK <code>google-genai</code></h3><dl><dt>Qué es</dt><dd>La librería oficial de Google para la API de Gemini.</dd><dt>Para qué</dt><dd>Escribir 3 líneas en lugar de montar el HTTP a mano.</dd><dt>Claves</dt><dd><code>uv pip install -U google-genai</code> · <code>genai.Client()</code> lee <code>GEMINI_API_KEY</code> · <code>client.models.generate_content(model=…, contents=…)</code> · <code>.text</code> → str</dd></dl></div>
+  <div class="concept"><h3>SDK <code>google-genai</code></h3><dl><dt>Qué es</dt><dd>La librería oficial de Google para la API de Gemini.</dd><dt>Para qué</dt><dd>Escribir 3 líneas en lugar de montar el HTTP a mano.</dd><dt>Claves</dt><dd><code>pip install -U google-genai</code> · <code>genai.Client()</code> lee <code>GEMINI_API_KEY</code> · <code>client.models.generate_content(model=…, contents=…)</code> · <code>.text</code> → str</dd></dl></div>
   <div class="note"><b>Modelo</b>Usa uno de la capa gratuita. La lista está en <strong>ai.google.dev/pricing</strong> (columna «Free tier»). Aquí, <code>gemini-3.6-flash</code> como ejemplo.</div>
  </div>
  <div class="stack">

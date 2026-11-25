@@ -17,11 +17,13 @@ Catálogo de películas enriquecido a partir del dataset MovieLens: análisis co
 ```bash
 git clone <URL del repo>
 cd <carpeta>
-uv venv --python 3.12
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
-uv pip install -r requirements.txt
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
 cp .env.example .env            # y rellenad las claves
 ```
+
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
 
 ## Claves necesarias
 

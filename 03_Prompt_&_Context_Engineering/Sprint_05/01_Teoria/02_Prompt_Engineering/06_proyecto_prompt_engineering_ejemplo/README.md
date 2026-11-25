@@ -7,7 +7,7 @@ En esta demo hablaremos sobre:
 - Salidas estructuradas
 - Organización de código (`config`, `prompts`, `logic`, `main`).
 
-**Requisitos:** Python 3.10+ y `uv` instalado (ver el pre-work del taller de entornos virtuales).
+**Requisitos:** Python 3.10+.
 
 **API key:** créala en [Google AI Studio](https://aistudio.google.com/). No la pegues en el código ni la subas a Git.
 
@@ -18,8 +18,8 @@ En esta demo hablaremos sobre:
 Desde esta carpeta (donde está `main.py`):
 
 ```bash
-# 1) (Opcional) entorno virtual con uv
-uv venv --python 3.12
+# 1) (Opcional) entorno virtual
+python -m venv .venv
 
 # Windows (PowerShell)
 .venv\Scripts\Activate.ps1
@@ -28,7 +28,7 @@ uv venv --python 3.12
 source .venv/bin/activate
 
 # 2) Dependencias
-uv pip install -r requirements.txt
+pip install -r requirements.txt
 
 # 3) API key — copia la plantilla y edita tu clave
 # Windows: copy .env.example .env
@@ -38,6 +38,8 @@ cp .env.example .env
 # 4) Ejecutar
 python main.py
 ```
+
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
 
 Si no creas `.env`, `gemini_auth.py` pide la clave con `getpass` al arrancar (entrada oculta, solo esa sesión), igual que en Sprint 4.
 

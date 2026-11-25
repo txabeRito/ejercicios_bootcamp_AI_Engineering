@@ -77,5 +77,5 @@ Un LLM no “recuerda” nada entre llamadas. La calidad depende muchísimo de *
 | [03_coste_y_presupuesto_ejemplos.ipynb](./03_coste_y_presupuesto_ejemplos.ipynb) | Notebook | 03 |
 | [04_proyecto_context_engineering_ejemplo/](./04_proyecto_context_engineering_ejemplo/) | Proyecto `.py` | 01–04 integrado |
 
-**Proyecto:** desde `04_proyecto_context_engineering_ejemplo/`, crea `.venv`, `uv pip install -r requirements.txt` y `python main.py` (`.env` o `getpass`, como Sprint 4).
+**Proyecto:** desde `04_proyecto_context_engineering_ejemplo/`, crea `.venv`, `pip install -r requirements.txt` y `python main.py` (`.env` o `getpass`, como Sprint 4).
 
