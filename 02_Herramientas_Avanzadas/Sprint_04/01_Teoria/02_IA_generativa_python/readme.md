@@ -63,6 +63,8 @@ python gemini_hola_mundo.py
 # o abrir gemini_hola_mundo.ipynb (kernel = .venv de esta carpeta)
 ```
 
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
+
 ---
 
 ## Notebooks — Colab y launcher

@@ -23,6 +23,8 @@ pip install -r requirements.txt
 cp .env.example .env            # y rellenad las claves
 ```
 
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
+
 ## Claves necesarias
 
 | Variable | Dónde se obtiene |

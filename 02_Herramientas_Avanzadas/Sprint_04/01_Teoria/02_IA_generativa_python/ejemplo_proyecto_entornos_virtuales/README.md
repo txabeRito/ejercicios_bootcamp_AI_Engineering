@@ -94,6 +94,8 @@ En macOS/Linux, si el comando es `python3`:
 python3 -m venv .venv
 ```
 
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
+
 ### Paso 3 — Activar el entorno virtual
 
 Tras activar, el prompt suele mostrar `(.venv)` al inicio.
@@ -250,6 +252,8 @@ python -m pip install -r requirements.txt
 
 python gemini_hola_mundo.py
 ```
+
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
 
 ---
 

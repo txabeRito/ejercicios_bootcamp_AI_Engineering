@@ -39,6 +39,8 @@ cp .env.example .env
 python main.py
 ```
 
+> **Alternativa con `uv`:** `uv venv --python 3.12` en lugar de `python -m venv .venv` y `uv pip install -r requirements.txt` en lugar de `pip install -r requirements.txt` (ver el taller de entornos virtuales).
+
 Si no creas `.env`, `gemini_auth.py` pide la clave con `getpass` al arrancar (entrada oculta, solo esa sesión), igual que en Sprint 4.
 
 En Windows, si `python` no funciona: `py -3 main.py`.

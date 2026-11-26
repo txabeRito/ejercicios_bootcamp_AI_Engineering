@@ -304,9 +304,23 @@ python --version
 |-------------|----------------------|
 | **`venv`** | Proyectos Python estándar; incluido en Python 3.3+ (recomendado aquí). |
 | **Conda** | Ciencia de datos, stacks con dependencias no-Python; Anaconda/Miniconda. |
+| **`uv`** | Herramienta moderna y muy rápida que hace lo mismo que `venv` + `pip` y además instala la versión de Python que pidas. Ver la sección siguiente. |
 | **virtualenv** | Proyectos legacy; la mayoría de ventajas ya están en `venv`. |
 
 En este bloque usamos **`venv` + `pip` + `requirements.txt`**.
+
+### Alternativa: `uv` (equivalencias)
+
+[`uv`](https://docs.astral.sh/uv/) crea el mismo `.venv/` y usa el mismo `requirements.txt`; solo cambian los comandos. Se explica en el taller de entornos virtuales, que también cubre su modo proyecto (`uv init`, `uv add`, `uv run`). Para seguir este tutorial con `uv` basta con sustituir:
+
+| Con `venv` + `pip` (este tutorial) | Con `uv` |
+|------------------------------------|----------|
+| `python -m venv .venv` | `uv venv --python 3.12` |
+| `python -m pip install -r requirements.txt` | `uv pip install -r requirements.txt` |
+| `python -m pip install nombre_paquete` | `uv pip install nombre_paquete` |
+| `python -m pip freeze > requirements.txt` | `uv pip freeze > requirements.txt` |
+
+La activación (`source .venv/bin/activate`, etc.) y `deactivate` son iguales.
 
 ---
 
