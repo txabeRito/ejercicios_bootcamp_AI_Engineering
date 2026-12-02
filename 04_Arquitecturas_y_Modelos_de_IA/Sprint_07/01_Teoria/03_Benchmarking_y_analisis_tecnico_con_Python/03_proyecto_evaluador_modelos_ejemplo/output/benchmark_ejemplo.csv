@@ -1,0 +1,19 @@
+timestamp,pregunta_id,modelo,elapsed_ms,prompt_tokens,output_tokens,total_tokens,respuesta,error
+2026-11-30T13:44:30.230345+00:00,soporte,gemini-3.5-flash-lite,1024,31,48,79,"No te preocupes, algunos comercios tardan hasta 48 horas en procesar los pagos y reflejarlos en la aplicación. Si mañana aún no lo ves, por favor contáctanos de nuevo para revisarlo a detalle.",
+2026-11-30T13:44:31.255238+00:00,soporte,gemini-3.1-flash-lite,25381,31,51,82,"Los movimientos pueden tardar hasta 48 horas en reflejarse en tu historial debido al proceso de compensación bancaria. Si después de este tiempo el cargo sigue sin aparecer, por favor contáctanos nuevamente para revisar el estado de tu cuenta.",
+2026-11-30T13:44:56.637024+00:00,clasificar,gemini-3.5-flash-lite,371,33,3,36,TECNICO,
+2026-11-30T13:44:57.008475+00:00,clasificar,gemini-3.1-flash-lite,0,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+2026-11-30T13:45:01.952933+00:00,resumen,gemini-3.5-flash-lite,642,38,53,91,"Aquí tienes el resumen:
+
+* **Lanzamiento:** Pospuesto una semana debido a fallos en los pagos.
+* **QA:** Requiere dos días adicionales de pruebas.
+* **Marketing:** Se encargará de actualizar la *landing page*.",
+2026-11-30T13:45:02.595129+00:00,resumen,gemini-3.1-flash-lite,12725,38,59,97,"Aquí tienes el resumen:
+
+*   **Lanzamiento:** Se pospone una semana debido a problemas en el sistema de pagos.
+*   **QA:** Requiere dos días adicionales para completar las pruebas.
+*   **Marketing:** Se encargará de actualizar la *landing page*.",
+2026-11-30T13:45:15.320537+00:00,json,gemini-3.5-flash-lite,473,36,24,60,"{""riesgo"": ""alto"", ""motivo"": ""Exposición de credenciales sensibles en un entorno público.""}",
+2026-11-30T13:45:15.794343+00:00,json,gemini-3.1-flash-lite,0,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
+2026-11-30T13:45:29.034079+00:00,limite,gemini-3.5-flash-lite,863,16,48,64,"Un **embedding** es una representación matemática de datos (como palabras, imágenes o usuarios) en forma de un vector numérico, de modo que los elementos con significados o características similares se encuentren cerca unos de otros en el espacio vectorial.",
+2026-11-30T13:45:29.898096+00:00,limite,gemini-3.1-flash-lite,0,,,,,"503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}"
