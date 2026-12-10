@@ -68,7 +68,7 @@ LangChain es un ecosistema grande. Aquí lo usamos de forma **acotada**:
 
 | Sí usamos | No usamos (en esta fase) |
 |-----------|--------------------------|
-| [`PyPDFLoader`](https://python.langchain.com/docs/integrations/document_loaders/pypdf/), [`DirectoryLoader`](https://python.langchain.com/docs/integrations/document_loaders/directory/) | Cadenas monolíticas opacas tipo `RetrievalQA` sin entender capas |
+| [`PyPDFLoader`](https://python.langchain.com/docs/how_to/document_loader_pdf/), [`DirectoryLoader`](https://python.langchain.com/docs/integrations/document_loaders/directory/) | Cadenas monolíticas opacas tipo `RetrievalQA` sin entender capas |
 | [`RecursiveCharacterTextSplitter`](https://python.langchain.com/docs/how_to/recursive_text_splitter/) | Agentes LangChain completos (módulo de agentes) |
 | Integración con Chroma ([`langchain-chroma`](https://python.langchain.com/docs/integrations/vectorstores/chroma/)) | Despliegue en cloud |
 
@@ -102,7 +102,7 @@ En S8 **no** instalas Chroma todavía: preparas los artefactos (chunks, vectores
 
 ## 5) [Hugging Face](https://huggingface.co/) (Sprint 8)
 
-Modelos como [`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) permiten generar embeddings **en local o en la nube** sin llamada a API. Librería: [`sentence-transformers`](https://huggingface.co/docs/sentence-transformers/index).
+Modelos como [`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2) permiten generar embeddings **en local o en la nube** sin llamada a API. Librería: [`sentence-transformers`](https://www.sbert.net/).
 
 
 ---
