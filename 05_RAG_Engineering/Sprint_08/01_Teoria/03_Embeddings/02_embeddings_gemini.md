@@ -20,15 +20,15 @@ En este bootcamp el hilo principal de embeddings es **Google Gemini** vía el SD
 En `config.py` del proyecto:
 
 ```python
-EMBEDDING_MODEL = "text-embedding-004"
+EMBEDDING_MODEL = "gemini-embedding-2"
 ```
 
 Consulta [Google AI Studio](https://aistudio.google.com/) por modelos de embedding disponibles en tu cuenta. Nombres habituales:
 
 | Modelo | Notas |
 |--------|-------|
-| `text-embedding-004` | Texto; ampliamente usado en ejemplos recientes |
-| `gemini-embedding-001` | Alternativa estable de la familia Gemini |
+| `gemini-embedding-2` | Modelo actual; es el que usa el proyecto |
+| `gemini-embedding-001` | Versión anterior, solo texto. Sus vectores no son compatibles con los de `gemini-embedding-2` |
 
 **Importante:** si cambias de modelo, debes **re-generar todos los embeddings** antes de indexar de nuevo.
 
@@ -65,7 +65,7 @@ client = genai.Client()
 texto = "La Live Review es una sesión en vivo de 2 horas."
 
 result = client.models.embed_content(
-    model="text-embedding-004",
+    model="gemini-embedding-2",
     contents=texto,
 )
 
@@ -83,17 +83,24 @@ La respuesta expone `result.embeddings`: una lista; cada elemento tiene `.values
 Para N chunks del pipeline de ingesta:
 
 ```python
+from google.genai import types
+
 textos = [item["text"] for item in chunks_data["chunks"]]
 
+# Un Content por texto: así devuelve un vector por chunk
+contents = [types.Content(parts=[types.Part(text=t)]) for t in textos]
+
 result = client.models.embed_content(
-    model="text-embedding-004",
-    contents=textos,
+    model="gemini-embedding-2",
+    contents=contents,
 )
 
 for i, emb in enumerate(result.embeddings):
     vector = list(emb.values)
     print(i, len(vector))
 ```
+
+**Ojo:** con `gemini-embedding-2`, si pasas la lista de strings tal cual en `contents`, obtienes **un único vector** para todos los textos.
 
 En el proyecto, `embed.py` recorre los chunks y guarda texto + vector + metadata en JSON.
 
@@ -103,14 +110,14 @@ En el proyecto, `embed.py` recorre los chunks y guarda texto + vector + metadata
 
 ## 5) task_type (opcional avanzado)
 
-Algunos modelos aceptan `EmbedContentConfig` con `task_type`:
+Algunos modelos, como `gemini-embedding-001`, aceptan `EmbedContentConfig` con `task_type`:
 
 | Valor | Uso |
 |-------|-----|
 | `RETRIEVAL_DOCUMENT` | Al indexar chunks |
 | `RETRIEVAL_QUERY` | Al embeddear la pregunta del usuario |
 
-En Sprint 9 puedes usar tipos distintos para documento vs consulta. En S8 usamos el **default** para simplificar.
+`gemini-embedding-2` **no** admite `task_type`: la tarea se indica como una instrucción dentro del propio texto. En S8 embeddeamos el texto tal cual para simplificar.
 
 ---
 
