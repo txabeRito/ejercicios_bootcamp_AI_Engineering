@@ -9,7 +9,7 @@ En este bootcamp puedes usar HF de **dos formas**:
 | Modo | Cómo | API key | Cuándo |
 |------|------|---------|--------|
 | **Nube** | [Inference API](https://huggingface.co/docs/api-inference/index) vía [`huggingface_hub`](https://huggingface.co/docs/huggingface_hub) | Sí (`HF_TOKEN`) | Workout de comparación; sin instalar pesos en tu máquina |
-| **Local** | [`sentence-transformers`](https://huggingface.co/docs/sentence-transformers/index) en CPU/GPU | No | Offline, prototipos sin internet, sección opcional del notebook |
+| **Local** | [`sentence-transformers`](https://www.sbert.net/) en CPU/GPU | No | Offline, prototipos sin internet, sección opcional del notebook |
 
 HF es **otra opción** frente a Gemini: sirve para **comparar** enfoques, no para mezclar con el índice principal de Gemini sin re-indexar.
 
