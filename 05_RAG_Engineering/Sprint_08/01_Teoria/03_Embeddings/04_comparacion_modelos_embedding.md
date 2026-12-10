@@ -72,7 +72,7 @@ Rellena tras ejecutar el notebook [`02_comparar_modelos_embedding.ipynb`](../../
 **Decisión preliminar para el proyecto del módulo:**
 
 ```text
-Modelo elegido: text-embedding-004 (Gemini)
+Modelo elegido: gemini-embedding-2 (Gemini)
 Motivo: coherencia con stack bootcamp + dimensión adecuada para Chroma en S9
 ```
 

@@ -69,7 +69,7 @@ Archivo `output/embeddings.json`:
 
 ```json
 {
-  "embedding_model": "text-embedding-004",
+  "embedding_model": "gemini-embedding-2",
   "total": 3,
   "items": [
     {
