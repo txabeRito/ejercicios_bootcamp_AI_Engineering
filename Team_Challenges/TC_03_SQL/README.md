@@ -23,7 +23,7 @@ La Parte 2 requiere entorno virtual y credenciales de Google Cloud:
 
 ## Entrega
 
-La entrega debe realizarse **dentro de plazo** a través del Campus: [https://campusvirtual.thebridge.tech/mod/assign/view.php?id=70457](https://campusvirtual.thebridge.tech/mod/assign/view.php?id=70457)
+La entrega debe realizarse **dentro de plazo** a través del Campus: [https://campusvirtual.thebridge.tech/mod/assign/view.php?id=81571](https://campusvirtual.thebridge.tech/mod/assign/view.php?id=81571)
 
 ## Material de apoyo
 
