@@ -60,7 +60,8 @@ def divide(a, b):
     Raises:
         ZeroDivisionError: si b es 0
     """
-    # Deja que ZeroDivisionError ocurra si b == 0
+    if b == 0:
+        raise ZeroDivisionError("No se puede dividir entre cero.")
     return a / b
 
 

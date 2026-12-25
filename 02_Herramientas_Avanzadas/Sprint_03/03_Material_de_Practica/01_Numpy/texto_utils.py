@@ -15,7 +15,7 @@ def normaliza_nombre(nombre):
         str: nombre normalizado
     """
     if nombre is None:
-        return ""
+        return "El nombre no puede estar vacío"
     # Colapsa espacios y aplica Title Case palabra a palabra
     partes = str(nombre).strip().split()
     return " ".join(p.title() for p in partes)
